@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - BODA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Product Detail Styles */
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 20px;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(9, 9, 121, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #00d4ff;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-header {
+            margin-bottom: 20px;
+        }
+
+        .product-title {
+            font-size: 32px;
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-category {
+            color: #a8a8a8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #ff6b6b;
+            font-size: 16px;
+        }
+
+        .rating-count {
+            color: #a8a8a8;
+            font-size: 14px;
+        }
+
+        .product-price {
+            font-size: 36px;
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #a8a8a8;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .product-description {
+            background: rgba(0, 212, 255, 0.05);
+            border-right: 3px solid #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            line-height: 1.8;
+        }
+
+        .product-features {
+            margin-bottom: 20px;
+        }
+
+        .product-features h3 {
+            color: #00d4ff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: #a8a8a8;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .features-list li:before {
+            content: "✓ ";
+            color: #00d4ff;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-label {
+            color: #e0e0e0;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 5px 10px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: #00d4ff;
+            font-size: 18px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .qty-input {
+            width: 50px;
+            background: transparent;
+            border: none;
+            color: #00d4ff;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .qty-input:focus {
+            outline: none;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, #00d4ff, #0084ff);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-wishlist {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-wishlist:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-wishlist.added {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+        }
+
+        .reviews-section h2 {
+            color: #00d4ff;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-name {
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .review-date {
+            color: #a8a8a8;
+            font-size: 12px;
+        }
+
+        .review-rating {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .review-text {
+            color: #a8a8a8;
+            line-height: 1.6;
+        }
+
+        /* Similar Products Section */
+        .similar-products-section {
+            margin-bottom: 50px;
+        }
+
+        .similar-products-section h2 {
+            color: #00d4ff;
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            color: #e0e0e0;
+            font-weight: bold;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .product-price-small {
+            color: #00d4ff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-rating-small {
+            color: #ff6b6b;
+            font-size: 12px;
+        }
+
+        .product-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart-small {
+            background: linear-gradient(135deg, #00d4ff, #0084ff);
+            color: white;
+        }
+
+        .btn-cart-small:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-wishlist-small {
+            background: transparent;
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .btn-wishlist-small:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .thumbnail-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        .cart-icn {
+                    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 500;
+    margin-left: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span style="font-family: 'Orbitron', monospace; font-size: 1.8rem; font-weight: bold; color: #ff6b35; text-shadow: 0 0 15px rgba(236, 230, 228, 0.6);">BODA</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="../index.html">الرئيسية</a>
+            <a href="products.html">المنتجات</a>
+            <a href="orders.html">الطلبات</a>
+            <a href="wishlist.html">المفضلة</a>
+        </nav>
+        <div class="header-actions">
+            <a href="cart.html" class="cart-icon">
+            <li class="cart-icn"><a href="cart.html" class="cart-link"><div id="nav-cart-count-container" class="nav-cart-count-container"><span id="nav-cart-count" aria-hidden="true" class="nav-cart-count nav-cart-0">0</span><span class="nav-cart-icon">🛒</span></div> السلة </a></li>
+            </a>
+        </div>
+    </header>
+
+    <!-- Product Detail Container -->
+    <div class="product-detail-container">
+        <!-- Product Detail Grid -->
+        <div class="product-detail-grid">
+            <!-- Gallery -->
+            <div class="product-gallery">
+                <img id="mainImage" class="main-image" src="" alt="صورة المنتج">
+                <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <div class="product-header">
+                    <h1 id="productTitle" class="product-title"></h1>
+                    <p id="productCategory" class="product-category"></p>
+                    <div class="product-rating">
+                        <span id="productRating" class="stars"></span>
+                        <span class="rating-count">(<span id="reviewCount">0</span> مراجعة)</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <span id="productPrice" class="product-price"></span>
+                    <span id="originalPrice" class="original-price" style="display: none;"></span>
+                    <span id="discountBadge" class="discount-badge" style="display: none;"></span>
+                </div>
+
+                <p id="productDescription" class="product-description"></p>
+
+                <div class="product-features">
+                    <h3>المميزات الرئيسية</h3>
+                    <ul id="featuresList" class="features-list"></ul>
+                </div>
+
+                <div class="quantity-section">
+                    <label class="quantity-label">الكمية:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="decreaseQuantity()">−</button>
+                        <input type="number" id="quantity" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-add-cart" onclick="addProductToCart()">أضف إلى العربة</button>
+                    <button class="btn-wishlist" id="wishlistBtn" onclick="toggleWishlist()">❤️ إضافة للمفضلة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <h2>المراجعات والتقييمات</h2>
+            <div id="reviewsContainer"></div>
+        </div>
+
+        <!-- Similar Products Section -->
+        <div class="similar-products-section">
+            <h2>منتجات مشابهة</h2>
+            <div class="products-grid" id="similarProducts"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+                <p>&copy; 2026 BODA. جميع الحقوق محفوظة.</p>
+        <div class="footer-links">
+            <a href="pages/about.html">عن المتجر</a>
+            <a href="pages/contact.html">اتصل بنا</a>
+            <a href="pages/privacy.html">سياسة الخصوصية</a>
+        </div>
+    </footer>
+    <script src="../js/script.js"></script>
+    <script>
+        // Product Database
+        const productsDatabase = {
+            // ملابس
+            'shirt-001': {
+                id: 'shirt-001',
+                name: 'قميص رجالي كلاسيكي',
+                category: 'ملابس',
+                price: 89.99,
+                originalPrice: 129.99,
+                rating: 4.5,
+                reviewCount: 145,
+                image: '../images/33c54bff-bf76-4f95-858a-f45218829778.jpg',
+                images: [
+                    '../images/33c54bff-bf76-4f95-858a-f45218829778.jpg',
+                    '../images/33c54bff-bf76-4f95-858a-f45218829778.jpg',
+                    '../images/33c54bff-bf76-4f95-858a-f45218829778.jpg',
+                    '../images/33c54bff-bf76-4f95-858a-f45218829778.jpg'
+                ],
+                description: 'قميص رجالي فاخر مصنوع من القطن الطبيعي 100% بجودة عالية. يتميز بتصميم كلاسيكي أنيق يناسب جميع المناسبات. مريح وقابل للتنفس مع خياطة محكمة.',
+                features: [
+                    'قطن طبيعي 100%',
+                    'مريح وقابل للتنفس',
+                    'خياطة محكمة',
+                    'متوفر بألوان متعددة',
+                    'سهل التنظيف والكي',
+                    'حماية من الأشعة فوق البنفسجية'
+                ],
+                reviewsList: [
+                    { name: 'أحمد محمد', rating: 5, date: '2024-01-02', text: 'منتج ممتاز جداً، جودة عالية وسعر مناسب' },
+                    { name: 'فاطمة علي', rating: 4, date: '2024-01-01', text: 'جيد جداً لكن الحجم أصغر قليلاً من المتوقع' }
+                ]
+            },
+            'jeans-001': {
+                id: 'jeans-001',
+                name: 'بنطال جينز رجالي',
+                category: 'ملابس',
+                price: 149.99,
+                originalPrice: 199.99,
+                rating: 4.3,
+                reviewCount: 98,
+                image: '../images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg',
+                images: [
+                    '../images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg',
+                    '../images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg',
+                    '../images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg',
+                    '../images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg'
+                ],
+                description: 'بنطال جينز عصري بأسلوب كاجوال مريح. مصنوع من الجينز الكثيف الذي يدوم طويلاً. يتميز بتصميم عصري وسحابة جودة عالية.',
+                features: [
+                    'جينز كثيف الوزن',
+                    'تصميم عصري وكاجوال',
+                    'سحابة جودة عالية',
+                    'جيوب عملية',
+                    'متوفر بأحجام متعددة',
+                    'مريح وجميل'
+                ],
+                reviewsList: [
+                    { name: 'محمود حسن', rating: 5, date: '2024-01-02', text: 'جودة ممتازة والسعر مناسب جداً' },
+                    { name: 'سارة خالد', rating: 4, date: '2024-01-01', text: 'جميل وسهل لبس لكن احتاج غسيل قبل لبس' }
+                ]
+            },
+            'tshirt-001': {
+                id: 'tshirt-001',
+                name: 'تيشيرت رياضي',
+                category: 'ملابس',
+                price: 34.99,
+                originalPrice: 49.99,
+                rating: 4.6,
+                reviewCount: 256,
+                image: '../images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg',
+                images: [
+                    '../images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg',
+                    '../images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg',
+                    '../images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg',
+                    '../images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg'
+                ],
+                description: 'تيشيرت رياضي خفيف وسريع الجفاف. مصمم خصيصاً للأنشطة الرياضية واليومية. يوفر راحة قصوى مع تهوية ممتازة.',
+                features: [
+                    'نسيج رياضي متقدم',
+                    'سريع الجفاف',
+                    'خفيف الوزن',
+                    'مضاد للعرق',
+                    'ألوان زاهية',
+                    'مناسب للرجال والنساء'
+                ],
+                reviewsList: [
+                    { name: 'علي رضا', rating: 5, date: '2024-01-02', text: 'أفضل تيشيرت رياضي اشتريته!' },
+                    { name: 'لينا محمد', rating: 4, date: '2024-01-01', text: 'جيد جداً ومريح للرياضة' }
+                ]
+            },
+
+            // إلكترونيات
+            'phone-001': {
+                id: 'phone-001',
+                name: 'هاتف ذكي 5G',
+                category: 'إلكترونيات',
+                price: 799.99,
+                originalPrice: 999.99,
+                rating: 4.7,
+                reviewCount: 523,
+                image: '../images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg',
+                images: [
+                    '../images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg',
+                    '../images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg',
+                    '../images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg',
+                    '../images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg'
+                ],
+                description: 'هاتف ذكي حديث بتقنية 5G سريعة. شاشة OLED بدقة عالية وكاميرا احترافية. يوفر أداء قوي مع بطارية تدوم طويلاً.',
+                features: [
+                    'تقنية 5G',
+                    'شاشة OLED 6.7 بوصة',
+                    'كاميرا 48 ميجا بكسل',
+                    'معالج قوي جداً',
+                    'بطارية 5000 مللي أمبير',
+                    'الشحن السريع 65W'
+                ],
+                reviewsList: [
+                    { name: 'خالد إبراهيم', rating: 5, date: '2024-01-02', text: 'هاتف رائع جداً وسعر معقول!' },
+                    { name: 'نور علي', rating: 5, date: '2024-01-01', text: 'أفضل هاتف شريته حتى الآن' }
+                ]
+            },
+            'laptop-001': {
+                id: 'laptop-001',
+                name: 'لابتوب احترافي',
+                category: 'إلكترونيات',
+                price: 1299.99,
+                originalPrice: 1599.99,
+                rating: 4.8,
+                reviewCount: 412,
+                image: '../images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg',
+                images: [
+                    '../images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg',
+                    '../images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg',
+                    '../images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg',
+                    '../images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg'
+                ],
+                description: 'لابتوب احترافي خفيف وقوي. مصمم للعمل والإنتاجية العالية. يوفر أداء ممتاز مع بطارية تدوم 15 ساعة.',
+                features: [
+                    'معالج Intel i7 الجيل الأحدث',
+                    'ذاكرة رام 16GB',
+                    'تخزين SSD 512GB',
+                    'شاشة 4K مرتيعة الدقة',
+                    'بطارية 15 ساعة',
+                    'وزن خفيف جداً 1.5 كجم'
+                ],
+                reviewsList: [
+                    { name: 'أنس محمود', rating: 5, date: '2024-01-02', text: 'لابتوب ممتاز وسريع جداً' },
+                    { name: 'ريم أحمد', rating: 5, date: '2024-01-01', text: 'مثالي للعمل والدراسة' }
+                ]
+            },
+            'camera-001': {
+                id: 'camera-001',
+                name: 'كاميرا ديجيتال احترافية',
+                category: 'إلكترونيات',
+                price: 899.99,
+                originalPrice: 1199.99,
+                rating: 4.6,
+                reviewCount: 287,
+                image: '../images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg',
+                images: [
+                    '../images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg',
+                    '../images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg',
+                    '../images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg',
+                    '../images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg'
+                ],
+                description: 'كاميرا ديجيتال احترافية لالتقاط الصور والفيديوهات. تتميز بدقة عالية وعدسة احترافية. مناسبة للمصورين المحترفين والهواة.',
+                features: [
+                    '45 ميجا بكسل',
+                    'تسجيل فيديو 4K',
+                    'عدسة احترافية',
+                    'شاشة LCD لمسية',
+                    'بطارية قوية',
+                    'متضمنة حقيبة وملحقات'
+                ],
+                reviewsList: [
+                    { name: 'محمد حسين', rating: 5, date: '2024-01-02', text: 'كاميرا احترافية بسعر رائع' },
+                    { name: 'جانين أحمد', rating: 4, date: '2024-01-01', text: 'جودة صور ممتازة' }
+                ]
+            },
+
+            // جمال
+            'skincare-001': {
+                id: 'skincare-001',
+                name: 'مجموعة العناية بالبشرة',
+                category: 'جمال',
+                price: 59.99,
+                originalPrice: 89.99,
+                rating: 4.4,
+                reviewCount: 178,
+                image: '../images/5e15edd2-2af7-4685-a17b-eebec39705.jpg',
+                images: [
+                    '../images/5e15edd2-2af7-4685-a17b-eebec39705.jpg',
+                    '../images/5e15edd2-2af7-4685-a17b-eebec39705.jpg',
+                    '../images/5e15edd2-2af7-4685-a17b-eebec39705.jpg',
+                    '../images/5e15edd2-2af7-4685-a17b-eebec39705.jpg'
+                ],
+                description: 'مجموعة شاملة للعناية بالبشرة تضم 5 منتجات طبيعية. تحتوي على مكونات عضوية آمنة للبشرة الحساسة. تساعد في الترطيب والتنعيم الفوري.',
+                features: [
+                    'مكونات طبيعية 100%',
+                    'مناسب للبشرة الحساسة',
+                    'بدون كيماويات ضارة',
+                    'نتائج مرئية بعد أسبوع',
+                    'ترطيب عميق',
+                    'تركيبة خفيفة'
+                ],
+                reviewsList: [
+                    { name: 'حنان محمد', rating: 5, date: '2024-01-02', text: 'منتج رائع وبشرتي احسنت كثير' },
+                    { name: 'دينا علي', rating: 4, date: '2024-01-01', text: 'جيد لكن احتاج أسبوعين لرؤية الفرق' }
+                ]
+            },
+            'perfume-001': {
+                id: 'perfume-001',
+                name: 'عطر فاخر',
+                category: 'جمال',
+                price: 79.99,
+                originalPrice: 119.99,
+                rating: 4.7,
+                reviewCount: 234,
+                image: '../images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg',
+                images: [
+                    '../images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg',
+                    '../images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg',
+                    '../images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg',
+                    '../images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg'
+                ],
+                description: 'عطر فاخر برائحة ساحرة وطويلة الأمد. مزيج متوازن من الروائح الشرقية والغربية. يدوم حتى 12 ساعة على الجلد.',
+                features: [
+                    'رائحة فاخرة',
+                    'يدوم 12 ساعة',
+                    'زجاجة أنيقة',
+                    'مناسب للرجال والنساء',
+                    'مستوردة أصلية',
+                    'حجم 100 مل'
+                ],
+                reviewsList: [
+                    { name: 'نسرين أحمد', rating: 5, date: '2024-01-02', text: 'أفضل عطر شريته، رائحة جميلة' },
+                    { name: 'سارة محمود', rating: 5, date: '2024-01-01', text: 'رائحة راقية وثابتة' }
+                ]
+            },
+            'makeup-001': {
+                id: 'makeup-001',
+                name: 'مجموعة مستحضرات التجميل',
+                category: 'جمال',
+                price: 49.99,
+                originalPrice: 74.99,
+                rating: 4.5,
+                reviewCount: 312,
+                image: '../images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg',
+                images: [
+                    '../images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg',
+                    '../images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg',
+                    '../images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg',
+                    '../images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg'
+                ],
+                description: 'مجموعة شاملة من مستحضرات التجميل الماركة العالمية. تحتوي على أحمر شفاه، ظلال عيون، وأساس عالي الجودة. مثالية للاستخدام اليومي والمناسبات.',
+                features: [
+                    '12 قطعة متنوعة',
+                    'ألوان متعددة',
+                    'ماركة عالمية',
+                    'قابلة للبقاء طويلاً',
+                    'لا تؤذي البشرة',
+                    'سعر مخفف'
+                ],
+                reviewsList: [
+                    { name: 'ميسون علي', rating: 5, date: '2024-01-02', text: 'مجموعة رائعة وسعر ممتاز' },
+                    { name: 'لينا محمد', rating: 4, date: '2024-01-01', text: 'ألوان جميلة لكن بعض المنتجات خفيفة' }
+                ]
+            },
+
+            // رياضة
+            'shoes-001': {
+                id: 'shoes-001',
+                name: 'حذاء رياضي احترافي',
+                category: 'رياضة',
+                price: 129.99,
+                originalPrice: 179.99,
+                rating: 4.6,
+                reviewCount: 267,
+                image: '../images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg',
+                images: [
+                    '../images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg',
+                    '../images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg',
+                    '../images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg',
+                    '../images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg'
+                ],
+                description: 'حذاء رياضي احترافي بتقنية تقليل الصدمات. مصنوع من مواد عالية الجودة توفر الراحة والدعم. مناسب للجري والرياضات الأخرى.',
+                features: [
+                    'تقنية تقليل الصدمات',
+                    'مادة شبك تهوية',
+                    'نعل قوي ومتين',
+                    'خفيف الوزن',
+                    'ألوان عصرية',
+                    'مناسب للأقدام الكبيرة والصغيرة'
+                ],
+                reviewsList: [
+                    { name: 'سامي حسن', rating: 5, date: '2024-01-02', text: 'حذاء رياضي ممتاز وراح جداً' },
+                    { name: 'عائشة أحمد', rating: 4, date: '2024-01-01', text: 'مريح للجري والمشي' }
+                ]
+            },
+            'dumbbells-001': {
+                id: 'dumbbells-001',
+                name: 'مجموعة أوزان تمرين',
+                category: 'رياضة',
+                price: 89.99,
+                originalPrice: 129.99,
+                rating: 4.5,
+                reviewCount: 145,
+                image: '../images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg',
+                images: [
+                    '../images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg',
+                    '../images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg',
+                    '../images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg',
+                    '../images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg'
+                ],
+                description: 'مجموعة أوزان تمرين احترافية مصنوعة من المعادن. تتضمن أوزان متعددة من 2 إلى 10 كجم. مثالية للتمارين المنزلية والجيم.',
+                features: [
+                    '5 أزواج أوزان',
+                    'معادن عالية الجودة',
+                    'أوزان من 2-10 كجم',
+                    'متينة وآمنة',
+                    'سهلة التخزين',
+                    'ملائمة جداً للبيت'
+                ],
+                reviewsList: [
+                    { name: 'حمزة إبراهيم', rating: 5, date: '2024-01-02', text: 'أوزان ممتازة وسعر معقول' },
+                    { name: 'سلام محمد', rating: 4, date: '2024-01-01', text: 'جودة عالية وسهلة الاستخدام' }
+                ]
+            },
+            'yoga-mat-001': {
+                id: 'yoga-mat-001',
+                name: 'حصيرة اليوجا',
+                category: 'رياضة',
+                price: 29.99,
+                originalPrice: 44.99,
+                rating: 4.7,
+                reviewCount: 198,
+                image: 'https://via.placeholder.com/400x500?text=Yoga+Mat',
+                images: [
+                    'https://via.placeholder.com/400x500?text=Yoga+1',
+                    'https://via.placeholder.com/400x500?text=Yoga+2',
+                    'https://via.placeholder.com/400x500?text=Yoga+3',
+                    'https://via.placeholder.com/400x500?text=Yoga+4'
+                ],
+                description: 'حصيرة اليوجا المضادة للانزلاق. مصنوعة من مادة TPE صديقة للبيئة. توفر راحة ودعم لتمارين اليوجا والتمدد.',
+                features: [
+                    'مادة TPE صديقة للبيئة',
+                    'مضادة للانزلاق',
+                    'سمك 6 مم',
+                    'خفيفة الوزن',
+                    'سهلة التنظيف',
+                    'ألوان متعددة'
+                ],
+                reviewsList: [
+                    { name: 'ياسمين علي', rating: 5, date: '2024-01-02', text: 'حصيرة يوجا رائعة وراحتها عالية' },
+                    { name: 'فرح محمد', rating: 5, date: '2024-01-01', text: 'ممتازة للتمارين المنزلية' }
+                ]
+            },
+
+            // منزل
+            'pillow-001': {
+                id: 'pillow-001',
+                name: 'وسادة شاطئ فاخرة',
+                category: 'منزل',
+                price: 39.99,
+                originalPrice: 59.99,
+                rating: 4.4,
+                reviewCount: 89,
+                image: '../images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg',
+                images: [
+                    '../images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg',
+                    '../images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg',
+                    '../images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg',
+                    '../images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg'
+                ],
+                description: 'وسادة شاطئ فاخرة مصنوعة من مادة عازلة للحرارة. توفر راحة قصوى ودعم للعنق والرأس. مناسبة للنوم الصحي والمريح.',
+                features: [
+                    'مادة عازلة للحرارة',
+                    'دعم طبي للعنق',
+                    'مادة قطنية ناعمة',
+                    'قابلة للغسيل',
+                    'حشوة هيبوالرجينيك',
+                    'مريحة جداً'
+                ],
+                reviewsList: [
+                    { name: 'فؤاد محمود', rating: 5, date: '2024-01-02', text: 'وسادة ممتازة، نومي أحسن' },
+                    { name: 'سلمى علي', rating: 4, date: '2024-01-01', text: 'مريحة وناعمة جداً' }
+                ]
+            },
+            'lamp-001': {
+                id: 'lamp-001',
+                name: 'مصباح ذكي',
+                category: 'منزل',
+                price: 69.99,
+                originalPrice: 99.99,
+                rating: 4.6,
+                reviewCount: 167,
+                image: 'https://via.placeholder.com/400x500?text=Smart+Lamp',
+                images: [
+                    'https://via.placeholder.com/400x500?text=Lamp+1',
+                    'https://via.placeholder.com/400x500?text=Lamp+2',
+                    'https://via.placeholder.com/400x500?text=Lamp+3',
+                    'https://via.placeholder.com/400x500?text=Lamp+4'
+                ],
+                description: 'مصباح ذكي قابل للتحكم عن بعد. يتميز بأضواء ملونة وقابلة للتعديل. يمكن التحكم فيه من الهاتف الذكي.',
+                features: [
+                    'قابل للتحكم عن بعد',
+                    '16 مليون لون',
+                    'توفير الطاقة',
+                    'عمر طويل',
+                    'سهل التركيب',
+                    'متوافق مع أليكسا'
+                ],
+                reviewsList: [
+                    { name: 'عصام خالد', rating: 5, date: '2024-01-02', text: 'مصباح ذكي رائع وسهل الاستخدام' },
+                    { name: 'نهى محمد', rating: 4, date: '2024-01-01', text: 'جميل جداً والألوان رائعة' }
+                ]
+            },
+            'curtains-001': {
+                id: 'curtains-001',
+                name: 'ستائر فاخرة',
+                category: 'منزل',
+                price: 84.99,
+                originalPrice: 124.99,
+                rating: 4.5,
+                reviewCount: 132,
+                image: 'https://via.placeholder.com/400x500?text=Curtains',
+                images: [
+                    'https://via.placeholder.com/400x500?text=Curtains+1',
+                    'https://via.placeholder.com/400x500?text=Curtains+2',
+                    'https://via.placeholder.com/400x500?text=Curtains+3',
+                    'https://via.placeholder.com/400x500?text=Curtains+4'
+                ],
+                description: 'ستائر فاخرة مصنوعة من مادة سميكة عازلة للضوء والحرارة. متوفرة بألوان كلاسيكية وحديثة. تضيف لمسة جمالية لأي غرفة.',
+                features: [
+                    'عازلة للضوء',
+                    'عازلة للحرارة',
+                    'مادة سميكة وقوية',
+                    'ألوان متعددة',
+                    'سهلة الغسيل',
+                    'تصاميم كلاسيكية وحديثة'
+                ],
+                reviewsList: [
+                    { name: 'حبيب أحمد', rating: 5, date: '2024-01-02', text: 'ستائر جميلة وجودة عالية' },
+                    { name: 'مريم علي', rating: 4, date: '2024-01-01', text: 'أنيقة وتعطي الخصوصية' }
+                ]
+            },
+
+            // أطفال
+            'toys-001': {
+                id: 'toys-001',
+                name: 'مجموعة ألعاب تعليمية',
+                category: 'أطفال',
+                price: 44.99,
+                originalPrice: 69.99,
+                rating: 4.8,
+                reviewCount: 234,
+                image: 'https://via.placeholder.com/400x500?text=Educational+Toys',
+                images: [
+                    'https://via.placeholder.com/400x500?text=Toys+1',
+                    'https://via.placeholder.com/400x500?text=Toys+2',
+                    'https://via.placeholder.com/400x500?text=Toys+3',
+                    'https://via.placeholder.com/400x500?text=Toys+4'
+                ],
+                description: 'مجموعة ألعاب تعليمية آمنة للأطفال. تطور الذكاء والإبداع لدى الأطفال. مصنوعة من مواد آمنة وغير سامة.',
+                features: [
+                    'آمنة للأطفال',
+                    'تعليمية وممتعة',
+                    'تطور الإبداع',
+                    'ألوان زاهية',
+                    'متينة وقوية',
+                    'مناسب للأطفال من 3 سنوات'
+                ],
+                reviewsList: [
+                    { name: 'أم محمد', rating: 5, date: '2024-01-02', text: 'ألعاب رائعة والأطفال يحبونها' },
+                    { name: 'أم علي', rating: 5, date: '2024-01-01', text: 'تعليمية وآمنة جداً' }
+                ]
+            },
+            'clothes-kids-001': {
+                id: 'clothes-kids-001',
+                name: 'ملابس أطفال مريحة',
+                category: 'أطفال',
+                price: 24.99,
+                originalPrice: 39.99,
+                rating: 4.6,
+                reviewCount: 189,
+                image: 'https://via.placeholder.com/400x500?text=Kids+Clothes',
+                images: [
+                    'https://via.placeholder.com/400x500?text=KidClothes+1',
+                    'https://via.placeholder.com/400x500?text=KidClothes+2',
+                    'https://via.placeholder.com/400x500?text=KidClothes+3',
+                    'https://via.placeholder.com/400x500?text=KidClothes+4'
+                ],
+                description: 'ملابس أطفال مريحة ومرنة. مصنوعة من قطن طبيعي 100% آمن على جلد الأطفال. متوفرة بأحجام وألوان متعددة.',
+                features: [
+                    'قطن طبيعي 100%',
+                    'آمن على جلد الأطفال',
+                    'مريح ومرن',
+                    'متوفر بأحجام متعددة',
+                    'ألوان زاهية',
+                    'سهل التنظيف'
+                ],
+                reviewsList: [
+                    { name: 'نوال محمود', rating: 5, date: '2024-01-02', text: 'ملابس جميلة ومريحة للأطفال' },
+                    { name: 'دعاء علي', rating: 4, date: '2024-01-01', text: 'جودة عالية وسعر منخفض' }
+                ]
+            },
+            'school-bag-001': {
+                id: 'school-bag-001',
+                name: 'حقيبة مدرسية ذكية',
+                category: 'أطفال',
+                price: 34.99,
+                originalPrice: 54.99,
+                rating: 4.7,
+                reviewCount: 256,
+                image: 'https://via.placeholder.com/400x500?text=School+Bag',
+                images: [
+                    'https://via.placeholder.com/400x500?text=Bag+1',
+                    'https://via.placeholder.com/400x500?text=Bag+2',
+                    'https://via.placeholder.com/400x500?text=Bag+3',
+                    'https://via.placeholder.com/400x500?text=Bag+4'
+                ],
+                description: 'حقيبة مدرسية ذكية بتصميم حديث وعملي. تتميز بجيوب متعددة وكتف مريح. مصنوعة من مادة متين مقاومة للماء.',
+                features: [
+                    'مقاومة للماء',
+                    'جيوب متعددة',
+                    'كتف مريح وقابل للتعديل',
+                    'تصميم عصري',
+                    'خفيفة الوزن',
+                    'متين جداً'
+                ],
+                reviewsList: [
+                    { name: 'أم أحمد', rating: 5, date: '2024-01-02', text: 'حقيبة رائعة والأطفال يفضلونها' },
+                    { name: 'أم سارة', rating: 5, date: '2024-01-01', text: 'متينة وتحمل جميع الكتب' }
+                ]
+            }
+        };
+
+        let currentProductId = null;
+        let currentQuantity = 1;
+
+        // Load Product Details
+        function loadProductDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            currentProductId = productId;
+
+            if (!productId || !productsDatabase[productId]) {
+                document.querySelector('.product-detail-container').innerHTML = '<h2 style="color: #00d4ff; text-align: center;">المنتج غير موجود</h2>';
+                return;
+            }
+
+            const product = productsDatabase[productId];
+
+            // Set Title
+            document.title = product.name;
+            document.getElementById('productTitle').textContent = product.name;
+            document.getElementById('productCategory').textContent = `الفئة: ${product.category}`;
+
+            // Set Images
+            document.getElementById('mainImage').src = product.image;
+            const thumbnailGallery = document.getElementById('thumbnailGallery');
+            product.images.forEach((img, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = img;
+                thumbnail.className = index === 0 ? 'thumbnail active' : 'thumbnail';
+                thumbnail.onclick = () => {
+                    document.getElementById('mainImage').src = img;
+                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                    thumbnail.classList.add('active');
+                };
+                thumbnailGallery.appendChild(thumbnail);
+            });
+
+            // Set Price
+            document.getElementById('productPrice').textContent = `${product.price} جنيه مصري`;
+            if (product.originalPrice > product.price) {
+                document.getElementById('originalPrice').textContent = `${product.originalPrice} جنيه مصري`;
+                document.getElementById('originalPrice').style.display = 'inline';
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                document.getElementById('discountBadge').textContent = `-${discount}%`;
+                document.getElementById('discountBadge').style.display = 'inline-block';
+            }
+
+            // Set Rating
+            const stars = '⭐'.repeat(Math.floor(product.rating)) + (product.rating % 1 >= 0.5 ? '✨' : '');
+            document.getElementById('productRating').textContent = stars + ` (${product.rating})`;
+            document.getElementById('reviewCount').textContent = product.reviewCount;
+
+            // Set Description
+            document.getElementById('productDescription').textContent = product.description;
+
+            // Set Features
+            const featuresList = document.getElementById('featuresList');
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            // Set Reviews
+            const reviewsContainer = document.getElementById('reviewsContainer');
+            if (product.reviewsList && product.reviewsList.length > 0) {
+                product.reviewsList.forEach(review => {
+                    const reviewCard = document.createElement('div');
+                    reviewCard.className = 'review-card';
+                    const stars = '⭐'.repeat(review.rating);
+                    reviewCard.innerHTML = `
+                        <div class="review-header">
+                            <span class="reviewer-name">${review.name}</span>
+                            <span class="review-date">${review.date}</span>
+                        </div>
+                        <div class="review-rating">${stars} (${review.rating}/5)</div>
+                        <div class="review-text">${review.text}</div>
+                    `;
+                    reviewsContainer.appendChild(reviewCard);
+                });
+            }
+
+            // Load Similar Products
+            loadSimilarProducts(product.category, productId);
+
+            // Update cart count
+            updateCartCount();
+        }
+
+        function loadSimilarProducts(category, excludeId) {
+            const similarProducts = Object.values(productsDatabase)
+                .filter(p => p.category === category && p.id !== excludeId)
+                .slice(0, 6);
+
+            const container = document.getElementById('similarProducts');
+            similarProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => {
+                    window.location.href = `product.html?id=${product.id}`;
+                };
+
+                const stars = '⭐'.repeat(Math.floor(product.rating));
+                card.innerHTML = `
+                    <img src="${product.image}" class="product-image" alt="${product.name}">
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-meta">
+                        <span class="product-price-small">${product.price} جنيه مصري</span>
+                        <span class="product-rating-small">${stars} (${product.rating})</span>
+                    </div>
+                    <div class="product-buttons">
+                        <button class="btn-small btn-cart-small" onclick="event.stopPropagation(); addToCartFromCard('${product.id}', '${product.name}', ${product.price}, '${product.image}')">أضف</button>
+                        <button class="btn-small btn-wishlist-small" onclick="event.stopPropagation(); toggleWishlistFromCard('${product.id}')">❤️</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function increaseQuantity() {
+            currentQuantity++;
+            document.getElementById('quantity').value = currentQuantity;
+        }
+
+        function decreaseQuantity() {
+            if (currentQuantity > 1) {
+                currentQuantity--;
+                document.getElementById('quantity').value = currentQuantity;
+            }
+        }
+
+        function addProductToCart() {
+            const qty = parseInt(document.getElementById('quantity').value) || 1;
+            const product = productsDatabase[currentProductId];
+            
+            addToCart({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image
+            }, qty);
+
+            showNotification(`تم إضافة ${qty} من "${product.name}" إلى السلة!`);
+            currentQuantity = 1;
+            document.getElementById('quantity').value = 1;
+        }
+
+        function addToCartFromCard(id, name, price, image) {
+            addToCart({ id, name, price, image }, 1);
+            showNotification(`تم إضافة "${name}" إلى السلة!`);
+        }
+
+        function toggleWishlist() {
+            const btn = document.getElementById('wishlistBtn');
+            const product = productsDatabase[currentProductId];
+            
+            if (btn.classList.contains('added')) {
+                btn.classList.remove('added');
+                btn.textContent = '❤️ إضافة للمفضلة';
+                showNotification(`تم حذف "${product.name}" من المفضلة`);
+            } else {
+                btn.classList.add('added');
+                btn.textContent = '❤️ في المفضلة';
+                showNotification(`تم إضافة "${product.name}" إلى المفضلة!`);
+            }
+        }
+
+        function toggleWishlistFromCard(productId) {
+            const product = productsDatabase[productId];
+            showNotification(`تم إضافة "${product.name}" إلى المفضلة!`);
+        }
+
+        // Load on page load
+        window.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>

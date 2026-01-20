@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1b1b20">
+    <meta name="description" content="BODA - متجرك الإلكتروني المفضل. تسوق عبر الإنترنت بأفضل الأسعار والعروض.">
+    <title>🛍️ BODA - متجرك الإلكتروني المفضل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🛍️ BODA</div>
+        <nav class="nav-menu">
+            <a href="index.html">🏠 الرئيسية</a>
+            <a href="pages/products.html">📦 المنتجات</a>
+            <a href="pages/login.html" id="login-link">🔐 تسجيل الدخول </a>
+            <a href="pages/orders.html">📋 الطلبات</a>
+            <a href="pages/wishlist.html">❤️ المفضلة</a>
+        </nav>
+        <div class="header-actions">
+            <a href="pages/cart.html" class="cart-link">
+                <div id="nav-cart-count-container" class="nav-cart-count-container">
+                    <span id="nav-cart-count" aria-hidden="true" class="nav-cart-count nav-cart-0">0</span>
+                    <span class="nav-cart-icon">🛒</span>
+                </div>
+                السلة
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section (like Noon.com) -->
+    <section class="hero-banner">
+        <div class="banner-content">
+            <h1>عروض اليوم - خصومات تصل إلى 50%</h1>
+            <p>اكتشف أفضل العروض على المنتجات الإلكترونية والملابس</p>
+        </div>
+        <div id="promo-box">
+            <img src="images/f1f89b39-5c2f-4ea9-804a-092d07ddce3.jpg" class="promo-image active" alt="عروض اليوم 1" loading="lazy">
+            <img src="images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg" class="promo-image" alt="عروض اليوم 2" loading="lazy">
+            <img src="images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg" class="promo-image" alt="عروض اليوم 3" loading="lazy">
+        </div>
+    </section>
+
+    <main>
+        <!-- Categories Section (expanded like Noon.com) -->
+        <section class="categories">
+            <h2>الأقسام الرئيسية</h2>
+            <div class="category-grid">
+                <div class="category" onclick="filterByCategory('ملابس')">
+                    <img src="images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg" alt="ملابس" loading="lazy">
+                    <p>ملابس</p>
+                </div>
+                <div class="category" onclick="filterByCategory('إلكترونيات')">
+                    <img src="images/f1f89b39-5c2f-4ea9-804a-092d07ddce3.jpg" alt="إلكترونيات" loading="lazy">
+                    <p>إلكترونيات</p>
+                </div>
+                <div class="category" onclick="filterByCategory('جمال')">
+                    <img src="images/7d7a0e08-5ebb-44ff-9b3c-286cc7a779ba.jpg" alt="جمال" loading="lazy">
+                    <p>جمال</p>
+                </div>
+                <div class="category" onclick="filterByCategory('رياضة')">
+                    <img src="images/1500f00c-203a-4365-a138-c158b8c228d3.jpg" alt="رياضة" loading="lazy">
+                    <p>رياضة</p>
+                </div>
+                <div class="category" onclick="filterByCategory('منزل')">
+                    <img src="images/dc9cb611-06d9-4c30-96d1-cff84f94fbe8.jpg" alt="منزل" loading="lazy">
+                    <p>منزل ومطبخ</p>
+                </div>
+                <div class="category" onclick="filterByCategory('أطفال')">
+                    <img src="images/33c54bff-bf76-4f95-858a-f45218829778.jpg" alt="أطفال" loading="lazy">
+                    <p>أطفال</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Deals Section (updated with product links) -->
+        <section class="featured-deals">
+            <h2>عروض مميزة</h2>
+            <div class="deal-grid">
+                <div class="deal-item" onclick="viewProduct('phone-001')">
+                    <img src="images/cdd9565a-22a5-49f9-903a-ec55a93d54fa.jpg" alt="هاتف ذكي" loading="lazy">
+                    <h3>هاتف ذكي 5G</h3>
+                    <p>السعر: 799 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.7)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'phone-001', name: 'هاتف ذكي 5G', price: 799, image: 'images/ea665be0-a0a3-47e3-bb6e-eca910e85b9b.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('phone-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="deal-item" onclick="viewProduct('shirt-001')">
+                    <img src="images/0950a0e8-7f10-4804-98a9-62039206aa80.jpg" alt="قميص رجالي" loading="lazy">
+                    <h3>قميص رجالي كلاسيكي</h3>
+                    <p>السعر: 89 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.5)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'shirt-001', name: 'قميص رجالي كلاسيكي', price: 89, image: 'images/33c54bff-bf76-4f95-858a-f45218829778.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('shirt-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="deal-item" onclick="viewProduct('skincare-001')">
+                    <img src="images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg" alt="عناية بالبشرة" loading="lazy">
+                    <h3>مجموعة العناية بالبشرة</h3>
+                    <p>السعر: 59 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.4)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'skincare-001', name: 'مجموعة العناية بالبشرة', price: 59, image: 'images/5e15edd2-2af7-4685-a17b-eebec39705.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('skincare-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommended Products Section (updated with product links) -->
+        <section class="recommended">
+            <h2>موصى به لك</h2>
+            <div class="product-grid" id="recommended-grid">
+                <div class="product-item" onclick="viewProduct('laptop-001')" data-category="إلكترونيات">
+                    <img src="images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg" alt="لابتوب احترافي" loading="lazy">
+                    <h3>لابتوب احترافي</h3>
+                    <p>السعر: 1299 جنيه مصري</p>
+                    <div class="rating">★★★★★ (4.8)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'laptop-001', name: 'لابتوب احترافي', price: 1299, image: 'images/4c84d7a6-8257-473a-846c-ef2d58c30b2f.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('laptop-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('jeans-001')" data-category="ملابس">
+                    <img src="images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg" alt="بنطال جينز" loading="lazy">
+                    <h3>بنطال جينز رجالي</h3>
+                    <p>السعر: 149 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.3)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'jeans-001', name: 'بنطال جينز رجالي', price: 149, image: 'images/b666b5e1-4df9-4c22-9ef8-ce04ccd627.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('jeans-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('perfume-001')" data-category="جمال">
+                    <img src="images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg" alt="عطر فاخر" loading="lazy">
+                    <h3>عطر فاخر</h3>
+                    <p>السعر: 79 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.7)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'perfume-001', name: 'عطر فاخر', price: 79, image: 'images/e3ce92e4-aaeb-4d95-ac7c-3c4fffa74128..jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('perfume-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('shoes-001')" data-category="رياضة">
+                    <img src="images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg" alt="حذاء رياضي" loading="lazy">
+                    <h3>حذاء رياضي احترافي</h3>
+                    <p>السعر: 129 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.6)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'shoes-001', name: 'حذاء رياضي احترافي', price: 129, image: 'images/1f2269e3-3b3c-4c33-9bfe-606c60be3058.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('shoes-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section (updated with sample images) -->
+        <section class="products">
+            <h2>المنتجات</h2>
+            <div class="filters">
+                <button onclick="filterProducts('all')" class="filter-btn active">الكل</button>
+                <button onclick="filterProducts('ملابس')" class="filter-btn">ملابس</button>
+                <button onclick="filterProducts('إلكترونيات')" class="filter-btn">إلكترونيات</button>
+                <button onclick="filterProducts('جمال')" class="filter-btn">جمال</button>
+                <button onclick="filterProducts('رياضة')" class="filter-btn">رياضة</button>
+                <button onclick="filterProducts('منزل')" class="filter-btn">منزل</button>
+                <select id="sort">
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                    <option value="rating">التقييم</option>
+                </select>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Sample products with product links -->
+                <div class="product-item" onclick="viewProduct('camera-001')" data-category="إلكترونيات">
+                    <img src="images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg" alt="كاميرا احترافية" loading="lazy">
+                    <h3>كاميرا ديجيتال احترافية</h3>
+                    <p>السعر: 899 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.6)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'camera-001', name: 'كاميرا ديجيتال احترافية', price: 899, image: 'images/32618787-22d7-46e5-9f80-423e2b39f8a7.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('camera-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('tshirt-001')" data-category="ملابس">
+                    <img src="images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg" alt="تيشيرت رياضي" loading="lazy">
+                    <h3>تيشيرت رياضي</h3>
+                    <p>السعر: 34 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.6)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'tshirt-001', name: 'تيشيرت رياضي', price: 34, image: 'images/5b350ac9-4b3a-471a-97a8-7efaee01eefb.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('tshirt-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('makeup-001')" data-category="جمال">
+                    <img src="images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg" alt="مستحضرات تجميل" loading="lazy">
+                    <h3>مجموعة مستحضرات التجميل</h3>
+                    <p>السعر: 49 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.5)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'makeup-001', name: 'مجموعة مستحضرات التجميل', price: 49, image: 'images/5f1a3ca3-36b5-49f8-aa46-fe4d0a45c7fb.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('makeup-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('dumbbells-001')" data-category="رياضة">
+                    <img src="images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg" alt="أوزان تمرين" loading="lazy">
+                    <h3>مجموعة أوزان تمرين</h3>
+                    <p>السعر: 89 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.5)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'dumbbells-001', name: 'مجموعة أوزان تمرين', price: 89, image: 'images/def93bdc-ec4d-4423-b7fe-5a61d3f38e99.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('dumbbells-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+                <div class="product-item" onclick="viewProduct('pillow-001')" data-category="منزل">
+                    <img src="images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg" alt="وسادة فاخرة" loading="lazy">
+                    <h3>وسادة شاطئ فاخرة</h3>
+                    <p>السعر: 39 جنيه مصري</p>
+                    <div class="rating">★★★★☆ (4.4)</div>
+                    <div class="product-actions">
+                        <button onclick="event.stopPropagation(); addToCart({id: 'pillow-001', name: 'وسادة شاطئ فاخرة', price: 39, image: 'images/40acd78f-ff3c-4e91-9861-32406a7a6633.jpg'})">أضف إلى العربة</button>
+                        <button onclick="event.stopPropagation(); toggleWishlist('pillow-001')" class="btn-wishlist">❤️ المفضلة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BODA. جميع الحقوق محفوظة.</p>
+        <div class="footer-links">
+            <a href="pages/about.html">عن المتجر</a>
+            <a href="pages/contact.html">اتصل بنا</a>  <a href="pages/sharik.html" class="my-sh">كن شريك مع شركه BODA</a>
+            <a href="pages/privacy.html">سياسة الخصوصية</a>
+        </div>
+    </footer>
+
+    <script src="js/performance.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script>
+        // Check login status
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginLink = document.getElementById('login-link');
+            
+            if (isLoggedIn === 'true') {
+                loginLink.style.display = 'none';
+                // Could add user menu here
+            }
+        });
+    </script>
+</body>
+</html>

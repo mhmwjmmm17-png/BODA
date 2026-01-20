@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات - BODA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/products-management.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">BODA</div>
+        <nav class="nav-menu">
+            <a href="../index.html">الرئيسية</a>
+            <a href="products.html">المنتجات</a>
+            <a href="sharik.html">الشراكة</a>
+            <a href="#" id="logout-btn" class="logout-btn">تسجيل خروج</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="products-management-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="seller-info">
+                <div class="seller-avatar">👤</div>
+                <h3 id="seller-name">البائع</h3>
+                <p id="seller-email" class="seller-email">email@example.com</p>
+                <hr>
+                <div class="seller-stats">
+                    <div class="stat">
+                        <span class="stat-label">المنتجات</span>
+                        <span class="stat-value" id="products-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">المبيعات</span>
+                        <span class="stat-value" id="sales-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">التقييم</span>
+                        <span class="stat-value" id="rating">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="add-product">
+                    ➕ إضافة منتج
+                </a>
+                <a href="#" class="menu-item" data-section="my-products">
+                    📦 منتجاتي
+                </a>
+                <a href="#" class="menu-item" data-section="orders">
+                    📋 الطلبات
+                </a>
+                <a href="#" class="menu-item" data-section="earnings">
+                    💰 الأرباح
+                </a>
+                <a href="#" class="menu-item" data-section="settings">
+                    ⚙️ الإعدادات
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section: Add Product -->
+            <section id="add-product" class="content-section active">
+                <h1>إضافة منتج جديد</h1>
+                <form id="add-product-form" class="product-form">
+                    <!-- Product Basic Info -->
+                    <fieldset class="form-fieldset">
+                        <legend>معلومات المنتج الأساسية</legend>
+
+                        <div class="form-group">
+                            <label for="product-name">اسم المنتج</label>
+                            <input type="text" id="product-name" name="productName" required 
+                                   placeholder="أدخل اسم المنتج" minlength="3" maxlength="100">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">التصنيف</label>
+                            <select id="product-category" name="category" required>
+                                <option value="">اختر التصنيف</option>
+                                <option value="إلكترونيات">إلكترونيات</option>
+                                <option value="ملابس">ملابس وأحذية</option>
+                                <option value="منزليات">منزليات</option>
+                                <option value="كتب">كتب ومعرفة</option>
+                                <option value="أثاث">أثاث</option>
+                                <option value="عناية">مستحضرات عناية</option>
+                                <option value="رياضة">رياضة وترفيه</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">السعر (بالجنيه المصري)</label>
+                            <input type="number" id="product-price" name="price" required 
+                                   placeholder="أدخل السعر" min="1" step="0.01">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-stock">الكمية المتاحة</label>
+                                <input type="number" id="product-stock" name="stock" required 
+                                       placeholder="عدد الوحدات" min="0">
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-sku">رمز المنتج (SKU)</label>
+                                <input type="text" id="product-sku" name="sku" 
+                                       placeholder="SKU - اختياري" maxlength="50">
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Product Description -->
+                    <fieldset class="form-fieldset">
+                        <legend>وصف المنتج</legend>
+
+                        <div class="form-group">
+                            <label for="product-description">الوصف التفصيلي</label>
+                            <textarea id="product-description" name="description" required 
+                                      placeholder="أدخل وصف المنتج بالتفصيل" minlength="20" rows="6"></textarea>
+                            <span class="char-count"><span id="desc-count">0</span>/2000</span>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-specs">المواصفات</label>
+                            <textarea id="product-specs" name="specs" 
+                                      placeholder="أدخل المواصفات (اختياري)" rows="4"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Product Images -->
+                    <fieldset class="form-fieldset">
+                        <legend>صور المنتج</legend>
+
+                        <div class="images-upload-area" id="images-upload-area">
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📸</span>
+                                <p>اسحب الصور هنا أو اضغط للاختيار</p>
+                                <p class="upload-hint">دعم JPG, PNG, WebP - الحد الأقصى 5MB لكل صورة</p>
+                            </div>
+                            <input type="file" id="product-images" name="images" 
+                                   accept="image/jpeg,image/png,image/webp" 
+                                   multiple hidden>
+                        </div>
+
+                        <div class="images-preview" id="images-preview"></div>
+                        <span class="error-message" id="images-error"></span>
+                    </fieldset>
+
+                    <!-- Product SEO -->
+                    <fieldset class="form-fieldset">
+                        <legend>محسنات محركات البحث (SEO)</legend>
+
+                        <div class="form-group">
+                            <label for="product-keywords">كلمات البحث</label>
+                            <input type="text" id="product-keywords" name="keywords" 
+                                   placeholder="مثال: هاتف ذكي، أندرويد، 5G">
+                            <span class="help-text">افصل الكلمات بفواصل</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-seo-description">وصف محرك البحث</label>
+                            <textarea id="product-seo-description" name="seoDescription" 
+                                      placeholder="وصف قصير للبحث" rows="3" maxlength="160"></textarea>
+                            <span class="char-count"><span id="seo-count">0</span>/160</span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">✓ إضافة المنتج</button>
+                        <button type="reset" class="btn-secondary">↻ مسح</button>
+                    </div>
+
+                    <!-- Form Status -->
+                    <div id="form-status" class="form-status" style="display:none;"></div>
+                </form>
+            </section>
+
+            <!-- Section: My Products -->
+            <section id="my-products" class="content-section">
+                <h1>منتجاتي</h1>
+                <div class="products-list-toolbar">
+                    <input type="search" id="search-products" class="search-input" 
+                           placeholder="ابحث عن منتج...">
+                    <select id="sort-products" class="sort-select">
+                        <option value="newest">الأحدث</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <option value="sales">الأكثر مبيعاً</option>
+                    </select>
+                </div>
+                <div class="products-grid" id="products-grid"></div>
+            </section>
+
+            <!-- Section: Orders -->
+            <section id="orders" class="content-section">
+                <h1>الطلبات</h1>
+                <div class="orders-list" id="orders-list"></div>
+            </section>
+
+            <!-- Section: Earnings -->
+            <section id="earnings" class="content-section">
+                <h1>الأرباح والإحصائيات</h1>
+                <div class="earnings-dashboard">
+                    <div class="earnings-card">
+                        <h3>إجمالي الأرباح</h3>
+                        <p class="earnings-amount" id="total-earnings">0 EGP</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>هذا الشهر</h3>
+                        <p class="earnings-amount" id="month-earnings">0 EGP</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>أفضل منتج</h3>
+                        <p class="earnings-amount" id="top-product">-</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>العائد على الاستثمار</h3>
+                        <p class="earnings-amount" id="roi">0%</p>
+                    </div>
+                </div>
+                <div class="earnings-chart" id="earnings-chart"></div>
+            </section>
+
+            <!-- Section: Settings -->
+            <section id="settings" class="content-section">
+                <h1>الإعدادات</h1>
+                <div class="settings-form">
+                    <fieldset class="form-fieldset">
+                        <legend>معلومات المتجر</legend>
+                        
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="settings-email" readonly disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-description">وصف المتجر</label>
+                            <textarea id="settings-description" placeholder="وصف متجرك"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-return-policy">سياسة الإرجاع</label>
+                            <textarea id="settings-return-policy" placeholder="وصف سياسة الإرجاع"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 BODA. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/api-integration.js"></script>
+    <script src="../js/products-management.js"></script>
+</body>
+</html>

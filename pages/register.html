@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1b1b20">
+    <title>التسجيل - BODA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .register-container {
+            max-width: 450px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        
+        .register-container h2 {
+            font-family: 'Orbitron', monospace;
+            color: #00d4ff;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .register-container input[type="text"],
+        .register-container input[type="email"],
+        .register-container input[type="password"],
+        .register-container input[type="tel"] {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+            outline: none;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 44px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .register-container input[type="email"] {
+            inputmode: email;
+        }
+
+        .register-container input[type="tel"] {
+            inputmode: tel;
+        }
+
+        .register-container input::placeholder {
+            color: #b0b0b0;
+        }
+
+        .register-container input:focus {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .register-container button {
+            width: 100%;
+            padding: 1rem;
+            min-height: 48px;
+            background: linear-gradient(45deg, #ff6b35, #ff8450);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .register-container button:hover {
+            background: linear-gradient(45deg, #ff8450, #ff6b35);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .register-container button:active {
+            transform: scale(0.98);
+        }
+
+        .register-container a {
+            display: block;
+            margin-top: 1.5rem;
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .register-container a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                margin: 1rem;
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+
+            .register-container h2 {
+                font-size: 1.5rem;
+            }
+
+            .register-container input,
+            .register-container button {
+                padding: 0.75rem;
+                font-size: 16px;
+                min-height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>إنشاء حساب جديد</h2>
+        <form action="#" method="post">
+            <div class="form-group">
+                <input type="text" placeholder="الاسم الكامل" inputmode="text" required min-height="44px">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="البريد الإلكتروني" inputmode="email" required min-height="44px">
+            </div>
+            <div class="form-group">
+                <input type="tel" placeholder="رقم الهاتف (اختياري)" inputmode="tel" min-height="44px">
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="كلمة المرور" required min-height="44px">
+            </div>
+            <div class="form-group">
+                <input type="password" placeholder="تأكيد كلمة المرور" required min-height="44px">
+            </div>
+            <button type="submit">إنشاء حساب</button>
+        </form>
+        <a href="login.html">لديك حساب بالفعل؟ تسجيل الدخول</a>
+    </div>
+</body>

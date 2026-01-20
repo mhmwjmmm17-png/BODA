@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+        <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحويل بنكي كاش</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .payment-wrapper {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .payment-wrapper h1 {
+            font-family: 'Orbitron', monospace;
+            color: #00d4ff;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+            font-size: 2rem;
+        }
+
+        .payment-wrapper p {
+            text-align: center;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00d4ff;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e0e0e0;
+            outline: none;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #707070;
+        }
+
+        .form-group input:focus {
+            border-color: rgba(0, 212, 255, 0.8);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .payment-summary {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .payment-summary h3 {
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        .payment-summary .price {
+            font-size: 2.5rem;
+            color: #00d4ff;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.3rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #090979 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #090979 0%, #00d4ff 100%);
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            color: #00d4ff;
+            font-size: 0.9rem;
+        }
+
+        .security-badge::before {
+            content: '🔒';
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .payment-wrapper {
+                margin: 2rem;
+                padding: 2rem;
+            }
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-summary .price {
+                font-size: 2rem;
+            }
+
+            .submit-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+    </head>
+    <!--الملف الرءيسي-->
+    <body>
+            <div class="payment-wrapper">
+        <h1>معلومات الدفع</h1>
+        <p>أكمل عملية الدفع بأمان</p>
+
+        <form action="#" method="post" onsubmit="handlePayment(event)">
+            <!-- ملخص الدفع -->
+            <div class="payment-summary">
+                <h3>إجمالي المبلغ المستحق</h3>
+                <div class="price" id="total-amount">0 جنيه مصري</div>
+                <div style="font-size: 0.85rem; color: #b0b0b0; margin-top: 1rem; text-align: right;">
+                    <div>السعر: <span id="subtotal-display">0</span> جنيه مصري</div>
+                    <div>ضريبة (15%): <span id="tax-display">0</span> جنيه مصري</div>
+                    <div>شحن: <span id="shipping-display">0</span> جنيه مصري</div>
+                </div>
+            </div>
+
+            <!-- اسم البطاقة -->
+            <div class="form-group">
+                <label for="card-name">الاسم الخاص بك</label>
+                <input 
+                    type="text" 
+                    id="card-name" 
+                    placeholder="عبد الحليم .." 
+                    required
+                >
+            </div>
+
+            <!-- رقم البطاقة -->
+            <div class="form-group">
+                <label for="card-number">رقم الهاتف الخاص بك</label>
+                <input 
+                    type="text" 
+                    id="card-number" 
+                    placeholder="01123456789" 
+                    maxlength="11"
+                    required
+                >
+            </div>
+
+            <!-- تاريخ الانتهاء و CVV -->
+            <div class="card-row">
+            </div>
+
+            <!-- زر إتمام الشراء -->
+            <button type="submit" class="submit-btn">ارسال</button>
+
+            <!-- شارة الأمان -->
+            <div class="security-badge">
+                عملية دفع آمنة وموثوقة
+            </div>
+        </form>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // حساب المبلغ من العربة تلقائياً
+        function loadPaymentAmount() {
+            const totals = calculateTotal();
+            
+            const totalAmount = parseFloat(totals.total);
+            const subtotal = parseFloat(totals.subtotal);
+            const tax = parseFloat(totals.tax);
+            const shipping = totals.shipping;
+
+            // تحديث العناصر في الصفحة
+            document.getElementById('total-amount').textContent = totalAmount.toLocaleString('ar-SA') + ' جنيه مصري';
+            document.getElementById('subtotal-display').textContent = subtotal.toLocaleString('ar-SA');
+            document.getElementById('tax-display').textContent = tax.toLocaleString('ar-SA');
+            document.getElementById('shipping-display').textContent = shipping;
+
+            // تخزين المبلغ في متغير عام
+            window.paymentAmount = totalAmount;
+        }
+
+        function handlePayment(event) {
+            event.preventDefault();
+            const cardName = document.getElementById('card-name').value;
+            const cardNumber = document.getElementById('card-number').value;
+            const expiry = document.getElementById('expiry').value;
+            const cvv = document.getElementById('cvv').value;
+
+            // التحقق البسيط من البيانات
+            if (cardName && cardNumber && expiry && cvv) {
+                // التحقق من أن المبلغ ليس صفر
+                if (window.paymentAmount && window.paymentAmount > 0) {
+                    // حفظ الطلب في localStorage
+                    saveOrder();
+                    
+                    alert(`تم استقبال طلبك بنجاح!\nالمبلغ المدفوع: ${window.paymentAmount.toLocaleString('ar-SA')} جنيه مصري\nشكراً لتسوقك معنا.`);
+                    // مسح العربة بعد الدفع بنجاح
+                    localStorage.removeItem('cart');
+                    window.location.href = '../index.html';
+                } else {
+                    alert('السلة فارغة! الرجاء إضافة منتجات قبل الدفع.');
+                    window.location.href = '../pages/cart.html';
+                }
+            } else {
+                alert('يرجى ملء جميع الحقول المطلوبة.');
+            }
+        }
+
+        function saveOrder() {
+            // جلب العربة الحالية
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totals = calculateTotal();
+            
+            // توليد رقم طلب فريد
+            const orderId = '#ORD-' + String(Date.now()).slice(-6);
+            
+            // إنشاء كائن الطلب
+            const order = {
+                id: orderId,
+                date: new Date().toISOString().split('T')[0],
+                status: 'pending',
+                total: totals.total + ' جنيه مصري',
+                subtotal: totals.subtotal,
+                tax: totals.tax,
+                shipping: totals.shipping,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    qty: item.quantity,
+                    price: item.price
+                })),
+                timeline: [
+                    { 
+                        date: new Date().toISOString().split('T')[0], 
+                        event: 'تم استقبال الطلب' 
+                    }
+                ]
+            };
+            
+            // جلب الطلبات السابقة
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            
+            // إضافة الطلب الجديد
+            orders.unshift(order);
+            
+            // حفظ في localStorage
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+
+        // تحميل المبلغ عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadPaymentAmount();
+        });
+    </script>
+    </body>
+</html>

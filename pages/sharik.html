@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الشراكة - BODA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sharik.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">BODA</div>
+        <nav class="nav-menu">
+            <a href="../index.html">الرئيسية</a>
+            <a href="products.html">المنتجات</a>
+            <a href="about.html">حول الموقع</a>
+            <a href="contact.html">اتصل بنا</a>
+            <a href="../js/login.js" id="auth-btn" class="auth-btn">تسجيل دخول</a>
+            <a href="#" class="cart-link">
+                <span class="nav-cart-icon">🛒</span>
+                <span class="nav-cart-count-container" style="display:none;">
+                    <span class="nav-cart-count">0</span>
+                </span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="sharik-container">
+        <!-- Hero Section -->
+        <section class="sharik-hero">
+            <div class="hero-content">
+                <h1 class="hero-title">كن شريكاً مع BODA</h1>
+                <p class="hero-subtitle">انضم إلى شبكتنا العالمية من البائعين وطور عملك التجاري</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">بائع نشط</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500,000+</span>
+                        <span class="stat-label">منتج مباع</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">رضا العملاء</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="sharik-benefits">
+            <h2>مميزات برنامج الشراكة</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>لوحة تحكم متقدمة</h3>
+                    <p>إدارة المنتجات والطلبات والمبيعات من لوحة تحكم سهلة الاستخدام</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>عمولات منخفضة</h3>
+                    <p>عمولة تبدأ من 5% فقط على كل عملية بيع ناجحة</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h3>خدمات اللوجستيات</h3>
+                    <p>شراكات مع أفضل شركات الشحن لتوصيل سريع وآمن</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>دعم 24/7</h3>
+                    <p>فريق دعم متخصص متاح طوال الوقت لمساعدتك</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔐</div>
+                    <h3>أمان عالي</h3>
+                    <p>تشفير SSL وحماية البيانات وفقاً لأعلى المعايير الدولية</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>أدوات تسويق</h3>
+                    <p>حملات ترويجية وتحليلات مفصلة لزيادة مبيعاتك</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements Section -->
+        <section class="sharik-requirements">
+            <h2>متطلبات الشراكة</h2>
+            <div class="requirements-content">
+                <div class="requirement-item">
+                    <div class="requirement-number">1</div>
+                    <h3>حساب موثق</h3>
+                    <p>تسجيل حساب موثق مع هوية شخصية أو رخصة تجارية</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">2</div>
+                    <h3>موقع تخزين</h3>
+                    <p>وجود موقع تخزين منظم لحفظ المنتجات</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">3</div>
+                    <h3>جودة المنتجات</h3>
+                    <p>التزام بمعايير الجودة والسلامة المعتمدة</p>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">4</div>
+                    <h3>دعم العملاء</h3>
+                    <p>الالتزام برد سريع على استفسارات وشكاوى العملاء</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section class="sharik-form-section" id="registration-section" style="display:none;">
+            <h2>نموذج طلب الشراكة</h2>
+            <form id="sharik-form" class="sharik-form">
+                <!-- Personal Information -->
+                <fieldset class="form-fieldset">
+                    <legend>المعلومات الشخصية</legend>
+                    
+                    <div class="form-group">
+                        <label for="full-name">الاسم الكامل</label>
+                        <input type="text" id="full-name" name="fullName" required placeholder="أدخل اسمك الكامل">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك" inputmode="tel">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">المدينة</label>
+                        <select id="city" name="city" required>
+                            <option value="">اختر المدينة</option>
+                            <option value="القاهرة">القاهرة</option>
+                            <option value="الجيزة">الجيزة</option>
+                            <option value="الإسكندرية">الإسكندرية</option>
+                            <option value="الشرقية">الشرقية</option>
+                            <option value="الدقهلية">الدقهلية</option>
+                            <option value="المنوفية">المنوفية</option>
+                            <option value="الغربية">الغربية</option>
+                            <option value="الفيوم">الفيوم</option>
+                            <option value="بني سويف">بني سويف</option>
+                            <option value="المنيا">المنيا</option>
+                            <option value="أسيوط">أسيوط</option>
+                            <option value="سوهاج">سوهاج</option>
+                            <option value="قنا">قنا</option>
+                            <option value="الأقصر">الأقصر</option>
+                            <option value="أسوان">أسوان</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </fieldset>
+
+                <!-- Business Information -->
+                <fieldset class="form-fieldset">
+                    <legend>معلومات العمل</legend>
+                    
+                    <div class="form-group">
+                        <label for="business-name">اسم المتجر/الشركة</label>
+                        <input type="text" id="business-name" name="businessName" required placeholder="أدخل اسم متجرك">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="business-type">نوع المنتجات</label>
+                        <select id="business-type" name="businessType" required>
+                            <option value="">اختر نوع المنتجات</option>
+                            <option value="إلكترونيات">إلكترونيات</option>
+                            <option value="ملابس وأحذية">ملابس وأحذية</option>
+                            <option value="منزليات">منزليات</option>
+                            <option value="كتب ومعرفة">كتب ومعرفة</option>
+                            <option value="أثاث">أثاث</option>
+                            <option value="مستحضرات عناية">مستحضرات عناية</option>
+                            <option value="رياضة وترفيه">رياضة وترفيه</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="products-count">عدد المنتجات المخطط عرضها</label>
+                        <input type="number" id="products-count" name="productsCount" required min="1" placeholder="مثال: 50">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="business-description">وصف نشاطك التجاري</label>
+                        <textarea id="business-description" name="businessDescription" required placeholder="أخبرنا عن نشاطك التجاري..." rows="5"></textarea>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">خبرتك في التجارة الإلكترونية</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">اختر خبرتك</option>
+                            <option value="مبتدئ">مبتدئ (أقل من سنة)</option>
+                            <option value="متوسط">متوسط (1-3 سنوات)</option>
+                            <option value="متقدم">متقدم (أكثر من 3 سنوات)</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </fieldset>
+
+                <!-- Legal Information -->
+                <fieldset class="form-fieldset">
+                    <legend>المعلومات القانونية</legend>
+                    
+                    <div class="form-group">
+                        <label for="id-number">رقم الهوية/الرخصة</label>
+                        <input type="text" id="id-number" name="idNumber" required placeholder="أدخل رقم الهوية أو الرخصة" inputmode="numeric">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tax-number">الرقم الضريبي (اختياري)</label>
+                        <input type="text" id="tax-number" name="taxNumber" placeholder="أدخل الرقم الضريبي إن وجد" inputmode="numeric">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="terms-agreement" name="termsAgreement" required>
+                            <span>أوافق على شروط وأحكام برنامج الشراكة</span>
+                        </label>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="privacy-agreement" name="privacyAgreement" required>
+                            <span>أوافق على سياسة الخصوصية وحماية البيانات</span>
+                        </label>
+                        <span class="error-message"></span>
+                    </div>
+                </fieldset>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">إرسال الطلب</button>
+                    <button type="reset" class="btn-secondary">مسح النموذج</button>
+                </div>
+
+                <!-- Form Status Messages -->
+                <div id="form-status" class="form-status" style="display:none;"></div>
+            </form>
+        </section>
+
+        <!-- Already Registered Section -->
+        <section class="sharik-dashboard-section" id="dashboard-section" style="display:none;">
+            <h2>لوحة التحكم</h2>
+            <div class="dashboard-welcome">
+                <h3>مرحباً بك يا <span id="seller-name">البائع</span></h3>
+                <p>يمكنك الآن إدارة متجرك وعرض منتجاتك على المنصة</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>المنتجات</h3>
+                    <p class="stat-number" id="products-stat">0</p>
+                    <button class="btn-primary-small">إدارة المنتجات</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>المبيعات</h3>
+                    <p class="stat-number" id="sales-stat">0</p>
+                    <button class="btn-primary-small">عرض المبيعات</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>الأرباح</h3>
+                    <p class="stat-number" id="earnings-stat">0 EGP</p>
+                    <button class="btn-primary-small">عرض التفاصيل</button>
+                </div>
+                <div class="dashboard-card">
+                    <h3>التقييمات</h3>
+                    <p class="stat-number" id="rating-stat">0/5 ⭐</p>
+                    <button class="btn-primary-small">عرض التقييمات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="sharik-cta" id="cta-section">
+            <h2>ابدأ رحلتك التجارية اليوم</h2>
+            <p>انضم لآلاف البائعين الناجحين على منصة BODA</p>
+            <button id="cta-button" class="btn-large">اطلب الآن</button>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>عن BODA</h4>
+                <p>منصة التجارة الإلكترونية الموثوقة في الشرق الأوسط</p>
+            </div>
+            <div class="footer-section">
+                <h4>روابط مهمة</h4>
+                <ul>
+                    <li><a href="../pages/about.html">حول الموقع</a></li>
+                    <li><a href="../pages/contact.html">اتصل بنا</a></li>
+                    <li><a href="../pages/privacy.html">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تابعنا</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BODA. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/sharik.js"></script>
+</body>
+</html>

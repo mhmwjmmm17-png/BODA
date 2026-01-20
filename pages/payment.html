@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1b1b20">
+    <title>الدفع - BODA</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .payment-wrapper {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .payment-wrapper h1 {
+            font-family: 'Orbitron', monospace;
+            color: #00d4ff;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .payment-wrapper p {
+            text-align: center;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00d4ff;
+            margin-bottom: 0.75rem;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e0e0e0;
+            outline: none;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 44px;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #707070;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: rgba(0, 212, 255, 0.8);
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        /* نوع الكيبورد حسب المدخل */
+        input[type="email"] {
+            inputmode: email;
+        }
+
+        input[type="tel"] {
+            inputmode: tel;
+        }
+
+        input[type="number"] {
+            inputmode: numeric;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .card-row .form-group {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 480px) {
+            .card-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .payment-summary {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-summary h3 {
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .payment-methods {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-methods h3 {
+            color: #00d4ff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .method-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .method-option {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 44px;
+        }
+
+        .method-option:hover {
+            border-color: rgba(0, 212, 255, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .method-option.selected {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .method-icon {
+            font-size: 1.8rem;
+            margin-left: 1rem;
+            flex-shrink: 0;
+        }
+
+        .method-details h4 {
+            color: #e0e0e0;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .method-details p {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .method-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            margin-right: 1rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .method-option.selected .method-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #00d4ff;
+            border-radius: 50%;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #090979 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 48px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #090979 0%, #00d4ff 100%);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1.5rem;
+            color: #00d4ff;
+            font-size: 0.85rem;
+        }
+
+        .security-badge::before {
+            content: '🔒';
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .payment-wrapper {
+                margin: 1rem;
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-summary .price {
+                font-size: 1.5rem;
+            }
+
+            .submit-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+        }
+        .my2-a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            color: #25cbf0;
+            font-size: 0.9rem;
+        }
+        .my2-s {
+           display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            color: #25cbf0;
+            font-size: 0.9rem;           
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-wrapper">
+        <h1>معلومات الطلب</h1>
+        <p>اختر طريقة الدفع وأكمل الطلب</p>
+
+        <!-- اختيار طريقة الدفع -->
+        <div class="payment-methods">
+            <h3>اختر طريقة الدفع</h3>
+            <div class="method-options">
+                <div class="method-option" id="cash-on-delivery" onclick="selectPaymentMethod('cash')">
+                    <div class="method-icon">💰</div>
+                    <div class="method-details">
+                        <h4>الدفع عند الاستلام</h4>
+                        <p>ادفع عند استلام الطلب</p>
+                    </div>
+                    <div class="method-radio"></div>
+                </div>
+                <div class="method-option" id="card-payment" onclick="selectPaymentMethod('card')">
+                    <div class="method-icon">💳</div>
+                    <div class="method-details">
+                        <h4>انتقال إلى الدفع</h4>
+                        <p>الدفع بالبطاقة الائتمانية</p>
+                    </div>
+                    <div class="method-radio"></div>
+                </div>
+            </div>
+        </div>
+
+        <form action="#" method="post" onsubmit="handlePayment(event)" id="payment-form" style="display: none;">
+            <!-- ملخص الدفع -->
+            <div class="payment-summary">
+                <h3>إجمالي المبلغ المستحق</h3>
+                <div class="price" id="total-amount">جاري التحميل...</div>
+                <div style="font-size: 0.85rem; color: #b0b0b0; margin-top: 1rem; text-align: right;">
+                    <div>السعر: <span id="subtotal-display">0</span> جنيه مصري</div>
+                    <div>ضريبة (5%): <span id="tax-display">0</span> جنيه مصري</div>
+                    <div>شحن: <span id="shipping-display">0</span> جنيه مصري</div>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(0, 212, 255, 0.1); border-radius: 10px; font-size: 0.9rem;">
+                    <strong>ملاحظة:</strong> سيتم إرسال تفاصيل الطلب إلى WhatsApp بعد إتمام الدفع
+                </div>
+            </div>
+
+            <!-- اسم البطاقة -->
+            <div class="form-group">
+                <label for="card-name">اسم البطاقة</label>
+                <input 
+                    type="text" 
+                    id="card-name" 
+                    placeholder="عبد الحليم .." 
+                    required
+                >
+            </div>
+
+            <!-- رقم البطاقة -->
+            <div class="form-group">
+                <label for="card-number">رقم البطاقة</label>
+                <input 
+                    type="text" 
+                    id="card-number" 
+                    placeholder="1234 5678 9012 3456" 
+                    maxlength="19"
+                    required
+                >
+            </div>
+
+            <!-- تاريخ الانتهاء و CVV -->
+            <div class="card-row">
+                <div class="form-group">
+                    <label for="expiry">تاريخ الانتهاء</label>
+                    <input 
+                        type="text" 
+                        id="expiry" 
+                        placeholder="MM/YY" 
+                        maxlength="5"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input 
+                        type="text" 
+                        id="cvv" 
+                        placeholder="123" 
+                        maxlength="4"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- زر إتمام الشراء -->
+            <button type="submit" class="submit-btn">إتمام الشراء</button>
+
+            <!-- شارة الأمان -->
+            <div class="security-badge">
+                عملية دفع آمنة وموثوقة | سيتم إرسال تفاصيل الطلب إلى WhatsApp
+            </div>
+            <a href="paymen-kash.html" class="my2-a"><div><h1><u>تحويل بنكي كاش</u></h1></div></a>
+            <p><h6 class="my2-s">اضغط للدفع</h6></p>
+        </form>
+
+        <!-- زر الدفع عند الاستلام (سيظهر عند اختيار هذا الخيار) -->
+        <button type="button" class="submit-btn" id="cash-payment-btn" style="display: none;" onclick="handleCashPayment()">
+            تأكيد الطلب - الدفع عند الاستلام
+        </button>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/order-system.js"></script>
+    <script>
+        // حساب المبلغ من العربة تلقائياً
+        function loadPaymentAmount() {
+            const totals = calculateTotal();
+            
+            const totalAmount = parseFloat(totals.total);
+            const subtotal = parseFloat(totals.subtotal);
+            const tax = parseFloat(totals.tax);
+            const shipping = totals.shipping;
+
+            // تحديث العناصر في الصفحة
+            document.getElementById('total-amount').textContent = totalAmount.toLocaleString('ar-SA') + ' جنيه مصري';
+            document.getElementById('subtotal-display').textContent = subtotal.toLocaleString('ar-SA');
+            document.getElementById('tax-display').textContent = tax.toLocaleString('ar-SA');
+            document.getElementById('shipping-display').textContent = shipping;
+
+            // تخزين المبلغ في متغير عام
+            window.paymentAmount = totalAmount;
+            
+            // إذا كان المبلغ 0، تعطيل زر الدفع
+            const submitBtn = document.querySelector('.submit-btn');
+            if (submitBtn) {
+                if (totalAmount === 0) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'السلة فارغة';
+                    submitBtn.style.opacity = '0.5';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'إتمام الشراء';
+                    submitBtn.style.opacity = '1';
+                }
+            }
+        }
+
+        function handlePayment(event) {
+            event.preventDefault();
+
+            // التحقق من اختيار طريقة الدفع
+            if (!selectedPaymentMethod) {
+                orderSystem.showErrorMessage('يرجى اختيار طريقة الدفع أولاً');
+                return;
+            }
+
+            if (selectedPaymentMethod === 'card') {
+                const cardName = document.getElementById('card-name').value;
+                const cardNumber = document.getElementById('card-number').value;
+                const expiry = document.getElementById('expiry').value;
+                const cvv = document.getElementById('cvv').value;
+
+                // التحقق من البيانات
+                if (!cardName || !cardNumber || !expiry || !cvv) {
+                    orderSystem.showErrorMessage('يرجى ملء جميع الحقول المطلوبة');
+                    return;
+                }
+
+                // التحقق من المبلغ
+                if (!window.paymentAmount || window.paymentAmount <= 0) {
+                    orderSystem.showErrorMessage('السلة فارغة! الرجاء إضافة منتجات قبل الدفع');
+                    window.location.href = '../index.html';
+                    return;
+                }
+
+                // الحصول على بريد العميل
+                const email = orderSystem.getCustomerEmail();
+                if (!email) {
+                    orderSystem.showErrorMessage('البريد الإلكتروني مطلوب');
+                    return;
+                }
+
+                // إنشاء الطلب
+                const orderData = orderSystem.createOrder('card');
+
+                // إرسال الطلب
+                orderSystem.sendCompleteOrder(email, orderData)
+                    .then(result => {
+                        console.log('✅ تم إرسال الطلب بنجاح:', result);
+                        
+                        // إظهار رسالة النجاح
+                        orderSystem.showSuccessMessage(orderData.orderId);
+
+                        // مسح العربة
+                        localStorage.removeItem('cart');
+                        updateCartCount();
+
+                        // إعادة التوجيه بعد 3 ثواني
+                        setTimeout(() => {
+                            window.location.href = '../pages/order-confirmation.html';
+                        }, 3000);
+                    })
+                    .catch(error => {
+                        console.error('❌ خطأ:', error);
+                        orderSystem.showWarningMessage('لم يتم إرسال البريد، لكن تم فتح WhatsApp تلقائياً');
+                        
+                        // حفظ الطلب على أي حال
+                        orderSystem.saveOrderLocally(orderData);
+                        
+                        // الاستمرار في العملية
+                        orderSystem.showSuccessMessage(orderData.orderId);
+                        localStorage.removeItem('cart');
+                        updateCartCount();
+
+                        setTimeout(() => {
+                            window.location.href = '../pages/order-confirmation.html';
+                        }, 3000);
+                    });
+            }
+        }
+
+        // دالة لإظهار رسالة النجاح
+        function showSuccessMessage() {
+            // إنشاء رسالة تأكيد
+            const successDiv = document.createElement('div');
+            successDiv.id = 'success-message';
+            successDiv.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+                    <div style="background: white; padding: 3rem; border-radius: 20px; text-align: center; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                        <h2 style="color: #00d4ff; margin-bottom: 1rem;">تم استلام طلبك بنجاح!</h2>
+                        <p style="color: #666; margin-bottom: 2rem; line-height: 1.6;">
+                            شكراً لتسوقك معنا. طلبك قيد المراجعة وسيتم التواصل معك قريباً.<br>
+                            رقم الطلب: <strong>#${String(Date.now()).slice(-6)}</strong>
+                        </p>
+                        <p style="color: #b0b0b0; font-size: 0.9rem;">
+                            سيتم توجيهك إلى صفحة تأكيد الطلب...
+                        </p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successDiv);
+        }
+
+        function sendOrderToWhatsApp(paymentMethod = 'card') {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totals = calculateTotal();
+            const total = parseFloat(totals.total);
+
+            let message = `طلب جديد من BODA - رقم الطلب: #${String(Date.now()).slice(-6)}\n\n`;
+
+            if (paymentMethod === 'card') {
+                const cardName = document.getElementById('card-name').value;
+                const cardNumber = document.getElementById('card-number').value;
+                const expiry = document.getElementById('expiry').value;
+
+                message += `📋 معلومات الدفع:\n`;
+                message += `👤 اسم حامل البطاقة: ${cardName}\n`;
+                message += `💳 رقم البطاقة: ${cardNumber}\n`;
+                message += `📅 تاريخ الانتهاء: ${expiry}\n`;
+                message += `💰 طريقة الدفع: بطاقة ائتمانية\n\n`;
+            } else {
+                message += `💰 طريقة الدفع: الدفع عند الاستلام\n\n`;
+            }
+
+            message += `🛒 المنتجات:\n`;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                message += `• ${item.name} (x${item.quantity}) = ${itemTotal} جنيه\n`;
+            });
+            message += `\n💰 المجموع الكلي: ${total} جنيه\n`;
+            message += `⏰ وقت الطلب: ${new Date().toLocaleString('ar-SA')}\n\n`;
+            message += `✅ الطلب قيد المراجعة - سيتم التواصل مع العميل`;
+
+            // Encode message for WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/01121068271?text=${encodedMessage}`;
+
+            // فتح WhatsApp في tab جديد (سيتم إغلاقه تلقائياً بعد إرسال البيانات)
+            const whatsappTab = window.open(whatsappURL, '_blank');
+
+            // حفظ تفاصيل الطلب في localStorage للمراجعة لاحقاً
+            const orderDetails = {
+                orderId: String(Date.now()).slice(-6),
+                timestamp: new Date().toISOString(),
+                paymentMethod: paymentMethod,
+                items: cart,
+                total: total,
+                status: 'sent_to_whatsapp'
+            };
+
+            let sentOrders = JSON.parse(localStorage.getItem('sentOrders') || '[]');
+            sentOrders.push(orderDetails);
+            localStorage.setItem('sentOrders', JSON.stringify(sentOrders));
+
+            // إغلاق tab WhatsApp بعد ثانيتين (لإعطاء وقت للإرسال)
+            setTimeout(() => {
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.close();
+                }
+            }, 2000);
+        }
+
+        function saveOrder() {
+            // جلب العربة الحالية
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totals = calculateTotal();
+            
+            // توليد رقم طلب فريد
+            const orderId = '#ORD-' + String(Date.now()).slice(-6);
+            
+            // إنشاء كائن الطلب
+            const order = {
+                id: orderId,
+                date: new Date().toISOString().split('T')[0],
+                status: 'pending',
+                total: totals.total + ' جنيه مصري',
+                subtotal: totals.subtotal,
+                tax: totals.tax,
+                shipping: totals.shipping,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    qty: item.quantity,
+                    price: item.price
+                })),
+                timeline: [
+                    { 
+                        date: new Date().toISOString().split('T')[0], 
+                        event: 'تم استقبال الطلب' 
+                    }
+                ]
+            };
+            
+            // جلب الطلبات السابقة
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            
+            // إضافة الطلب الجديد
+            orders.unshift(order);
+            
+            // حفظ في localStorage
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+
+        // تحميل المبلغ عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadPaymentAmount();
+            
+            // التحقق من وجود منتجات في السلة
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart.length === 0) {
+                // إذا كانت السلة فارغة، إظهار رسالة وإخفاء النموذج
+                document.querySelector('.payment-wrapper').innerHTML = `
+                    <h1>السلة فارغة</h1>
+                    <p>لا توجد منتجات في سلتك للدفع</p>
+                    <p style="color: #b0b0b0; font-size: 0.9rem;">يرجى إضافة بعض المنتجات إلى سلتك أولاً</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="../index.html" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(45deg, #00d4ff, #090979); color: white; text-decoration: none; border-radius: 10px; margin-left: 1rem;">العودة للتسوق</a>
+                        <a href="cart.html" style="display: inline-block; padding: 1rem 2rem; background: rgba(255, 255, 255, 0.1); color: #e0e0e0; text-decoration: none; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);">عرض السلة</a>
+                    </div>
+                `;
+            }
+        });
+
+        // متغير لتخزين طريقة الدفع المختارة
+        let selectedPaymentMethod = null;
+
+        function selectPaymentMethod(method) {
+            // إزالة التحديد السابق
+            document.querySelectorAll('.method-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // تحديد الطريقة الجديدة
+            document.getElementById(method === 'cash' ? 'cash-on-delivery' : 'card-payment').classList.add('selected');
+            selectedPaymentMethod = method;
+
+            const paymentForm = document.getElementById('payment-form');
+
+            if (method === 'cash') {
+                // إخفاء نموذج البطاقة وإظهار زر الدفع عند الاستلام
+                paymentForm.style.display = 'none';
+                // إضافة زر الدفع عند الاستلام إذا لم يكن موجوداً
+                if (!document.getElementById('cash-payment-btn')) {
+                    const cashBtn = document.createElement('button');
+                    cashBtn.id = 'cash-payment-btn';
+                    cashBtn.type = 'button';
+                    cashBtn.className = 'submit-btn';
+                    cashBtn.textContent = 'تأكيد الطلب - الدفع عند الاستلام';
+                    cashBtn.onclick = handleCashPayment;
+                    paymentForm.parentNode.insertBefore(cashBtn, paymentForm.nextSibling);
+                }
+                document.getElementById('cash-payment-btn').style.display = 'block';
+            } else {
+                // إظهار نموذج البطاقة وإخفاء زر الدفع عند الاستلام
+                paymentForm.style.display = 'block';
+                if (document.getElementById('cash-payment-btn')) {
+                    document.getElementById('cash-payment-btn').style.display = 'none';
+                }
+            }
+        }
+
+        function handleCashPayment() {
+            // التحقق من العربة
+            const cart = getCart();
+            const totals = calculateTotal();
+
+            if (cart.length === 0) {
+                orderSystem.showErrorMessage('السلة فارغة! الرجاء إضافة منتجات قبل الدفع');
+                return;
+            }
+
+            // الحصول على بريد العميل
+            const email = orderSystem.getCustomerEmail();
+            if (!email) {
+                orderSystem.showErrorMessage('البريد الإلكتروني مطلوب');
+                return;
+            }
+
+            // إنشاء الطلب
+            const orderData = orderSystem.createOrder('cash');
+
+            // إرسال الطلب
+            orderSystem.sendCompleteOrder(email, orderData)
+                .then(result => {
+                    console.log('✅ تم إرسال الطلب بنجاح:', result);
+                    
+                    // إظهار رسالة النجاح
+                    orderSystem.showSuccessMessage(orderData.orderId);
+
+                    // مسح العربة
+                    localStorage.removeItem('cart');
+                    updateCartCount();
+
+                    // إعادة التوجيه بعد 3 ثواني
+                    setTimeout(() => {
+                        window.location.href = '../pages/order-confirmation.html';
+                    }, 3000);
+                })
+                .catch(error => {
+                    console.error('❌ خطأ:', error);
+                    orderSystem.showWarningMessage('لم يتم إرسال البريد، لكن تم فتح WhatsApp تلقائياً');
+                    
+                    // حفظ الطلب على أي حال
+                    orderSystem.saveOrderLocally(orderData);
+                    
+                    // الاستمرار في العملية
+                    orderSystem.showSuccessMessage(orderData.orderId);
+                    localStorage.removeItem('cart');
+                    updateCartCount();
+
+                    setTimeout(() => {
+                        window.location.href = '../pages/order-confirmation.html';
+                    }, 3000);
+                });
+        }
+    </script>
+</body>
+</html>
